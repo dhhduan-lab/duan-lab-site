@@ -7,9 +7,9 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         :root { 
             --bg: #050505; 
@@ -168,6 +168,11 @@
             text-align: justify;
         }
 
+        @media (min-width: 769px) and (max-width: 1300px) {
+            nav, #work-container { padding-inline: 7vw; }
+            .nav-links { gap: 3vw; }
+        }
+
         @media (max-width: 768px) {
             nav {
                 height: 80px;
@@ -242,6 +247,19 @@
             
             <div class="project-item">
                 <div class="project-image">
+                    <a href="unseen-current.html" aria-label="View Unseen Current">
+                        <img src="images/unseen-current-cover.webp" alt="Unseen Current" fetchpriority="high" decoding="async">
+                    </a>
+                </div>
+                <div class="project-text">
+                    <div class="project-year">2026</div>
+                    <h2 class="project-title">Unseen Current<span class="project-subtitle">Interactive Light Installation</span></h2>
+                    <p class="project-desc">Cube</p>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-image">
                     <a href="life-loop.html">
                         <img src="images/life-loop-cover.webp" alt="Life Loop" fetchpriority="high" decoding="async">
                     </a>
@@ -256,7 +274,7 @@
             <div class="project-item">
                 <div class="project-image">
                     <a href="touching-memory.html">
-                        <img src="images/touching-memory-cover.webp" alt="Touching Memory" fetchpriority="high" decoding="async">
+                        <img src="images/touching-memory-cover.webp" alt="Touching Memory" loading="lazy" decoding="async">
                     </a>
                 </div>
                 <div class="project-text">
@@ -294,19 +312,6 @@
 
             <div class="project-item">
                 <div class="project-image">
-                    <a href="funeral-of-the-rose.html">
-                        <img src="images/funeral-of-the-rose-cover.webp" alt="Funeral Of The Rose" loading="lazy" decoding="async">
-                    </a>
-                </div>
-                <div class="project-text">
-                    <div class="project-year">2022</div>
-                    <h2 class="project-title">Funeral Of The Rose<span class="project-subtitle">Architecture + Interior Design</span></h2>
-                    <p class="project-desc">Breakup Memorial Tower</p>
-                </div>
-            </div>
-
-            <div class="project-item">
-                <div class="project-image">
                     <a href="garbage.html">
                         <img src="images/garbage-cover.webp" alt="Garbage, don't cry" loading="lazy" decoding="async">
                     </a>
@@ -328,6 +333,19 @@
                     <div class="project-year">2023</div>
                     <h2 class="project-title">Robot Brian<span class="project-subtitle">Small-scale Installation</span></h2>
                     <p class="project-desc">20 × 18 × 42 cm</p>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-image">
+                    <a href="funeral-of-the-rose.html">
+                        <img src="images/funeral-of-the-rose-cover.webp" alt="Funeral Of The Rose" loading="lazy" decoding="async">
+                    </a>
+                </div>
+                <div class="project-text">
+                    <div class="project-year">2022</div>
+                    <h2 class="project-title">Funeral Of The Rose<span class="project-subtitle">Architecture + Interior Design</span></h2>
+                    <p class="project-desc">Breakup Memorial Tower</p>
                 </div>
             </div>
 
@@ -364,11 +382,11 @@
         <i id="music-toggle-icon" class="ri-music-2-line" style="font-size: 1.2rem; color: #ffffff; cursor: pointer; opacity: 0.5; transition: 0.3s;" onclick="toggleBackgroundMusic()"></i>
     </div>
 
-    <audio id="bg-music-player" loop>
+    <audio id="bg-music-player" loop preload="none">
         <source src="audio/music.mp3" type="audio/mpeg">
     </audio>
 
-    <audio id="click-sound-player" preload="auto">
+    <audio id="click-sound-player" preload="none">
         <source src="audio/click.mp3" type="audio/mpeg">
     </audio>
 
